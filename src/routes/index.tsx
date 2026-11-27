@@ -1,11 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import festaInfantil from "../assets/festa-infantil.jpg";
-import infantilLego from "../assets/infantil-lego.jpg";
-import quinzeAnos from "../assets/quinze-anos.jpg";
-import casamento from "../assets/casamento.jpg";
-import corporativo from "../assets/corporativo.jpg";
-import chaRevelacao from "../assets/cha-revelacao.jpg";
+import patrulha from "../assets/patrulha-canina.jpg.asset.json";
+import fachada from "../assets/fachada.jpg.asset.json";
+import mar1 from "../assets/fundo-do-mar-1.jpg.asset.json";
+import mar2 from "../assets/fundo-do-mar-2.jpg.asset.json";
+import mar3 from "../assets/fundo-do-mar-3.jpg.asset.json";
+import xvRosa from "../assets/quinze-anos-rosa.jpg.asset.json";
+import xvEntrada from "../assets/quinze-anos-azul-entrada.jpg.asset.json";
+import xvMesa from "../assets/quinze-anos-azul-mesa.jpg.asset.json";
+import jardimAzul from "../assets/espaco-jardim-azul.jpg.asset.json";
+import jardimNoite from "../assets/espaco-jardim-noite.jpg.asset.json";
 
 const WHATSAPP_NUMBER = "5584999690799";
 const waLink = (msg: string) =>
@@ -25,16 +29,20 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Categoria = "Todos" | "Infantil" | "15 Anos" | "Casamento" | "Chá Revelação" | "Corporativo";
-const categorias: Categoria[] = ["Todos", "Infantil", "15 Anos", "Casamento", "Chá Revelação", "Corporativo"];
+type Categoria = "Todos" | "Infantil" | "15 Anos" | "Nosso Espaço";
+const categorias: Categoria[] = ["Todos", "Infantil", "15 Anos", "Nosso Espaço"];
 
 const fotos: { src: string; alt: string; cat: Exclude<Categoria, "Todos"> }[] = [
-  { src: festaInfantil, alt: "Festa infantil com arco de balões e mesa do bolo", cat: "Infantil" },
-  { src: quinzeAnos, alt: "Festa de 15 anos em rosa e dourado", cat: "15 Anos" },
-  { src: casamento, alt: "Recepção de casamento com flores brancas e velas", cat: "Casamento" },
-  { src: infantilLego, alt: "Festa infantil com tema de blocos de montar", cat: "Infantil" },
-  { src: chaRevelacao, alt: "Chá revelação com balões em tons pastel", cat: "Chá Revelação" },
-  { src: corporativo, alt: "Evento corporativo com balões azul e dourado", cat: "Corporativo" },
+  { src: patrulha.url, alt: "Festa infantil de 2 anos com tema Patrulha Canina", cat: "Infantil" },
+  { src: xvMesa.url, alt: "Mesa de 15 anos em azul e dourado com letreiro neon", cat: "15 Anos" },
+  { src: mar3.url, alt: "Festa de 1 ano com tema Fundo do Mar", cat: "Infantil" },
+  { src: xvRosa.url, alt: "Festa de 15 anos em rosa no salão e no jardim", cat: "15 Anos" },
+  { src: jardimAzul.url, alt: "Jardim iluminado com mesas decoradas em azul", cat: "Nosso Espaço" },
+  { src: mar1.url, alt: "Aniversariante na decoração Fundo do Mar", cat: "Infantil" },
+  { src: xvEntrada.url, alt: "Entrada da festa de 15 anos com painel da aniversariante", cat: "15 Anos" },
+  { src: jardimNoite.url, alt: "Mesas no jardim sob a árvore iluminada", cat: "Nosso Espaço" },
+  { src: mar2.url, alt: "Doces personalizados com o nome do aniversariante", cat: "Infantil" },
+  { src: fachada.url, alt: "Fachada da Jerônimo Recepções", cat: "Nosso Espaço" },
 ];
 
 function WhatsIcon({ className = "" }: { className?: string }) {
@@ -65,7 +73,7 @@ function Index() {
       </header>
 
       <section id="inicio" className="relative overflow-hidden">
-        <img src={festaInfantil} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={patrulha.url} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="relative mx-auto max-w-6xl px-5 py-28 sm:py-40">
           <p className="mb-4 text-sm uppercase tracking-[0.3em] text-accent-gold">Festas em Natal-RN</p>
@@ -105,7 +113,7 @@ function Index() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visiveis.map((f) => (
             <figure key={f.src} className="group relative overflow-hidden rounded-2xl bg-muted">
-              <img src={f.src} alt={f.alt} loading="lazy" width={1536} height={1024}
+              <img src={f.src} alt={f.alt} loading="lazy" 
                 className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-caption-overlay p-4 text-hero-foreground">
                 <span className="text-sm font-medium">{f.cat}</span>

@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- The WhatsApp number lives in one constant (WHATSAPP_NUMBER in src/routes/index.tsx) so it can be swapped in one place.

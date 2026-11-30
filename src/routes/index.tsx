@@ -2,12 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 const INSTAGRAM_URL = "https://www.instagram.com/jeronimorecepcoes/";
-const slugCategoria = (cat: string) =>
-  cat
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/\s+/g, "-");
 
 export const Route = createFileRoute("/")({
   head: () => ({

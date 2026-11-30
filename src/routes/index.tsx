@@ -2,23 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 const INSTAGRAM_URL = "https://www.instagram.com/jeronimorecepcoes/";
-// O número de WhatsApp fica apenas no servidor (src/routes/api/public/whatsapp.ts).
-// Os botões apontam para este endereço, que abre a conversa sem exibir o telefone.
-const waLink = (chave: string) => `/api/public/whatsapp?m=${chave}`;
-const slugCategoria = (cat: string) =>
-  cat
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/\s+/g, "-");
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Jerônimo Recepções | Festas em Natal-RN" },
-      { name: "description", content: "Conheça a Jerônimo Recepções em Natal-RN. Veja nossa galeria e visite nosso Instagram para conferir mais fotos. Solicite seu orçamento pelo WhatsApp." },
+      { name: "description", content: "Conheça a Jerônimo Recepções em Natal-RN. Veja nossa galeria e visite nosso Instagram para conferir mais fotos. Conheça nosso trabalho e acompanhe as novidades pelo Instagram." },
       { property: "og:title", content: "Jerônimo Recepções | Festas em Natal-RN" },
-      { property: "og:description", content: "Festas inesquecíveis em Natal-RN. Peça seu orçamento pelo WhatsApp." },
+      { property: "og:description", content: "Festas inesquecíveis em Natal-RN. Conheça nosso espaço e nossas celebrações." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -80,14 +71,6 @@ const fotos: { src: string; alt: string; cat: Exclude<Categoria, "Todos"> }[] = 
   { src: "/gallery/infantil/infantil-09.webp", alt: "Decoração e celebração de festa infantil", cat: "Infantil" }
 ];
 
-function WhatsIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
-    </svg>
-  );
-}
-
 function InstagramIcon({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -102,7 +85,6 @@ function Index() {
   const [ativa, setAtiva] = useState<Categoria>("Todos");
   const [fotoAberta, setFotoAberta] = useState<number | null>(null);
   const visiveis = ativa === "Todos" ? fotos : fotos.filter((f) => f.cat === ativa);
-  const orcamento = waLink("orcamento");
   const abrirFoto = (foto: { src: string; alt: string; cat: Exclude<Categoria, "Todos"> }) =>
     setFotoAberta(fotos.findIndex((item) => item.src === foto.src));
   const navegarFoto = (direcao: number) =>
@@ -122,10 +104,6 @@ function Index() {
               className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border px-3 py-2 text-sm font-medium transition hover:border-primary hover:text-primary">
               <InstagramIcon className="h-5 w-5" /><span className="hidden sm:inline">Instagram</span>
             </a>
-            <a href={orcamento} target="_blank" rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90">
-              <WhatsIcon className="h-4 w-4" /> Orçamento
-            </a>
           </div>
         </div>
       </header>
@@ -142,10 +120,6 @@ function Index() {
             Um espaço para celebrar aniversários, 15 anos, casamentos e momentos que merecem ficar na memória. Conheça um pouco do nosso trabalho e imagine sua comemoração aqui.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href={orcamento} target="_blank" rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-7 py-4 font-semibold text-whatsapp-foreground shadow-glow transition hover:scale-[1.02]">
-              <WhatsIcon className="h-5 w-5" /> Pedir orçamento no WhatsApp
-            </a>
             <a href="#galeria" className="inline-flex items-center rounded-full border border-hero-foreground/40 px-7 py-4 font-medium text-hero-foreground transition hover:bg-hero-foreground/10">
               Ver galeria
             </a>
@@ -168,10 +142,6 @@ function Index() {
             Quer conhecer o local pessoalmente? Fale com nossa equipe e consulte as opções para a data da sua festa.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={waLink("visita")} target="_blank" rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3 font-semibold text-whatsapp-foreground transition hover:opacity-90">
-              <WhatsIcon className="h-5 w-5" /> Agendar uma visita
-            </a>
             <a href="#galeria" className="inline-flex items-center rounded-full border border-border px-6 py-3 font-medium transition hover:border-primary">Explorar fotos</a>
           </div>
         </div>
@@ -179,6 +149,32 @@ function Index() {
           <img src="/gallery/nosso-espaco/espaco2-05.webp" alt="Vista do espaço do Jerônimo Recepções" loading="lazy" className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover" />
           <img src="/gallery/nosso-espaco/espaco1-01.webp" alt="Ambiente preparado para evento" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
           <img src="/gallery/nosso-espaco/espaco2-09.webp" alt="Detalhe da estrutura do espaço" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+        </div>
+      </section>
+
+      <section id="fundadores" className="border-y border-border bg-card">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="overflow-hidden rounded-3xl shadow-lg">
+            <img
+              src="/gallery/equipe/fundadores.webp"
+              alt="Niedja e Fabinho, idealizadores do Jerônimo Recepções"
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover object-center"
+            />
+          </div>
+          <div>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-accent-gold">Quem está por trás de cada celebração</p>
+            <h2 className="font-display text-4xl leading-tight sm:text-5xl">Uma história de amor por celebrar momentos especiais.</h2>
+            <p className="mt-6 leading-relaxed text-muted-foreground">
+              Niedja e Fabinho são os idealizadores do Jerônimo Recepções. Um casal que sempre teve nas festas e celebrações uma parte natural de sua história.
+            </p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Hoje, transformaram essa paixão em um propósito: cuidar de cada evento com carinho, responsabilidade e excelência, contribuindo para que momentos tão sonhados se tornem lembranças inesquecíveis.
+            </p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Mais do que realizar festas, eles acreditam na missão de fazer parte de histórias especiais.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -206,10 +202,6 @@ function Index() {
               </button>
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-caption-overlay p-4 text-hero-foreground">
                 <span className="text-sm font-medium">{f.cat}</span>
-                <a href={waLink(slugCategoria(f.cat))} target="_blank" rel="noreferrer"
-                  className="rounded-full bg-whatsapp px-3 py-1 text-xs font-semibold text-whatsapp-foreground">
-                  Fazer orçamento
-                </a>
               </figcaption>
             </figure>
           ))}
@@ -243,10 +235,6 @@ function Index() {
               className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground transition hover:opacity-90">
               <InstagramIcon className="h-5 w-5" /> Visitar nosso Instagram
             </a>
-            <a href={orcamento} target="_blank" rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-7 py-3 font-semibold text-whatsapp-foreground transition hover:opacity-90">
-              <WhatsIcon className="h-5 w-5" /> Fazer orçamento
-            </a>
           </div>
         </div>
       </section>
@@ -255,12 +243,11 @@ function Index() {
         <div className="mx-auto max-w-4xl px-5 py-20 text-center">
           <h2 className="font-display text-4xl sm:text-5xl">O próximo momento especial pode ser o seu.</h2>
           <p className="mx-auto mt-4 max-w-xl text-primary-foreground/80">
-            Quer conhecer o espaço ou conversar sobre sua comemoração? Chame nossa equipe pelo WhatsApp.
-            Para ver ainda mais fotos, vídeos e eventos realizados, visite também nosso Instagram.
+            Quer conhecer melhor nosso trabalho e acompanhar os eventos realizados? Visite nosso Instagram.
           </p>
-          <a href={orcamento} target="_blank" rel="noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-whatsapp px-8 py-4 font-semibold text-whatsapp-foreground shadow-glow">
-            <WhatsIcon className="h-5 w-5" /> Pedir orçamento
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-background px-8 py-4 font-semibold text-foreground shadow-glow transition hover:opacity-90">
+            <InstagramIcon className="h-5 w-5" /> Visitar nosso Instagram
           </a>
         </div>
       </section>
@@ -273,10 +260,6 @@ function Index() {
         </a>
       </footer>
 
-      <a href={orcamento} target="_blank" rel="noreferrer" aria-label="Pedir orçamento pelo WhatsApp"
-        className="fixed bottom-5 right-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-glow transition hover:scale-105">
-        <WhatsIcon className="h-7 w-7" />
-      </a>
     </div>
   );
 }

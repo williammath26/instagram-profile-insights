@@ -101,6 +101,8 @@ function Index() {
     setFotoAberta(fotos.findIndex((item) => item.src === foto.src));
   const navegarFoto = (direcao: number) =>
     setFotoAberta((atual) => atual === null ? null : (atual + direcao + fotos.length) % fotos.length);
+  const fotoAtual = fotoAberta === null ? undefined : fotos[fotoAberta];
+  const numeroDaFoto = fotoAberta === null ? 0 : fotoAberta + 1;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -208,13 +210,13 @@ function Index() {
         </div>
       </section>
 
-      {fotoAberta !== null && (
+      {fotoAtual && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true" aria-label="Visualização da foto" onClick={() => setFotoAberta(null)}>
           <button type="button" onClick={() => setFotoAberta(null)} aria-label="Fechar foto" className="absolute right-4 top-4 z-10 rounded-full bg-white/15 px-4 py-2 text-2xl text-white hover:bg-white/25">×</button>
           <button type="button" onClick={(e) => { e.stopPropagation(); navegarFoto(-1); }} aria-label="Foto anterior" className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/15 px-4 py-3 text-2xl text-white hover:bg-white/25">‹</button>
           <div className="flex max-h-full max-w-6xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
-            <img src={fotos[fotoAberta].src} alt={fotos[fotoAberta].alt} className="max-h-[78vh] max-w-full rounded-lg object-contain" />
-            <p className="mt-3 text-sm text-white/80">{fotos[fotoAberta].cat} · {fotoAberta + 1} de {fotos.length}</p>
+            <img src={fotoAtual.src} alt={fotoAtual.alt} className="max-h-[78vh] max-w-full rounded-lg object-contain" />
+            <p className="mt-3 text-sm text-white/80">{fotoAtual.cat} · {numeroDaFoto} de {fotos.length}</p>
           </div>
           <button type="button" onClick={(e) => { e.stopPropagation(); navegarFoto(1); }} aria-label="Próxima foto" className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/15 px-4 py-3 text-2xl text-white hover:bg-white/25">›</button>
         </div>

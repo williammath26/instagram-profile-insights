@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- The WhatsApp number lives in one constant (WHATSAPP_NUMBER in src/routes/index.tsx) so it can be swapped in one place.
+- The WhatsApp number is server-only: it lives in the GET handler of src/routes/api/public/whatsapp.ts, and pages link to that redirect endpoint instead of rendering or bundling the number.

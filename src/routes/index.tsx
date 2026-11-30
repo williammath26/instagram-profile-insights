@@ -1,10 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
-const WHATSAPP_NUMBER = "5584999690799";
 const INSTAGRAM_URL = "https://www.instagram.com/jeronimorecepcoes/";
-const waLink = (msg: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+// O número de WhatsApp fica apenas no servidor (src/routes/api/public/whatsapp.ts).
+// Os botões apontam para este endereço, que abre a conversa sem exibir o telefone.
+const waLink = (chave: string) => `/api/public/whatsapp?m=${chave}`;
+const slugCategoria = (cat: string) =>
+  cat
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, "-");
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -96,7 +102,7 @@ function Index() {
   const [ativa, setAtiva] = useState<Categoria>("Todos");
   const [fotoAberta, setFotoAberta] = useState<number | null>(null);
   const visiveis = ativa === "Todos" ? fotos : fotos.filter((f) => f.cat === ativa);
-  const orcamento = waLink("Olá, Jerônimo Recepções! Conheci o espaço pelo site e gostaria de informações e orçamento para meu evento.");
+  const orcamento = waLink("orcamento");
   const abrirFoto = (foto: { src: string; alt: string; cat: Exclude<Categoria, "Todos"> }) =>
     setFotoAberta(fotos.findIndex((item) => item.src === foto.src));
   const navegarFoto = (direcao: number) =>
@@ -162,7 +168,7 @@ function Index() {
             Quer conhecer o local pessoalmente? Fale com nossa equipe e consulte as opções para a data da sua festa.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={waLink("Olá! Gostaria de agendar uma visita para conhecer o espaço do Jerônimo Recepções.")} target="_blank" rel="noreferrer"
+            <a href={waLink("visita")} target="_blank" rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3 font-semibold text-whatsapp-foreground transition hover:opacity-90">
               <WhatsIcon className="h-5 w-5" /> Agendar uma visita
             </a>
@@ -200,7 +206,7 @@ function Index() {
               </button>
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-caption-overlay p-4 text-hero-foreground">
                 <span className="text-sm font-medium">{f.cat}</span>
-                <a href={waLink(`Olá! Vi as fotos de ${f.cat} no site e gostaria de informações e orçamento.`)} target="_blank" rel="noreferrer"
+                <a href={waLink(slugCategoria(f.cat))} target="_blank" rel="noreferrer"
                   className="rounded-full bg-whatsapp px-3 py-1 text-xs font-semibold text-whatsapp-foreground">
                   Fazer orçamento
                 </a>

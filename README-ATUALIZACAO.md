@@ -27,7 +27,7 @@ Esta atualização foi preparada usando as **48 fotos enviadas**. Nenhuma imagem
 
 ## Contatos preservados
 
-- WhatsApp: `5584999690799`
+- WhatsApp: `5584999690799` — usado só no servidor, no handler de `src/routes/api/public/whatsapp.ts`; a página não mostra o número.
 - Instagram: `https://www.instagram.com/jeronimorecepcoes/`
 
 ## Observações

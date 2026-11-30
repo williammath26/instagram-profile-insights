@@ -152,6 +152,32 @@ function Index() {
         </div>
       </section>
 
+      <section id="fundadores" className="border-y border-border bg-card">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="overflow-hidden rounded-3xl shadow-lg">
+            <img
+              src="/gallery/equipe/fundadores.webp"
+              alt="Niedja e Fabinho, idealizadores do Jerônimo Recepções"
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover object-center"
+            />
+          </div>
+          <div>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-accent-gold">Quem está por trás de cada celebração</p>
+            <h2 className="font-display text-4xl leading-tight sm:text-5xl">Uma história de amor por celebrar momentos especiais.</h2>
+            <p className="mt-6 leading-relaxed text-muted-foreground">
+              Niedja e Fabinho são os idealizadores do Jerônimo Recepções. Um casal que sempre teve nas festas e celebrações uma parte natural de sua história.
+            </p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Hoje, transformaram essa paixão em um propósito: cuidar de cada evento com carinho, responsabilidade e excelência, contribuindo para que momentos tão sonhados se tornem lembranças inesquecíveis.
+            </p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Mais do que realizar festas, eles acreditam na missão de fazer parte de histórias especiais.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="galeria" className="mx-auto max-w-6xl px-5 py-20">
         <div className="mb-10 text-center">
           <h2 className="font-display text-4xl sm:text-5xl">Nossas festas</h2>
